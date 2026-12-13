@@ -75,6 +75,9 @@
   .hero-body{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(26px,5vw,72px);align-items:start;margin-top:clamp(26px,3.6vw,44px);}
   .lead{font-size:clamp(15px,1.35vw,17.5px);line-height:1.75;color:var(--ink-2);max-width:46ch;}
   .lead b{font-weight:600;color:var(--ink);}
+  .intro-copy .mono{margin-bottom:12px;}
+  .big-intro{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,2.6vw,33px);line-height:1.24;letter-spacing:-.012em;margin-bottom:14px;text-wrap:pretty;}
+  .big-intro b{font-weight:400;font-style:italic;}
   .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;}
   .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 19px;border:1px solid var(--ink);border-radius:999px;font-size:12px;font-weight:500;background:transparent;transition:background .2s,color .2s,transform .2s;}
   .btn:hover{transform:translateY(-1px);}
@@ -113,32 +116,48 @@
   .facts li span:first-child{color:var(--mute);font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;}
   .facts li span:last-child{font-weight:500;text-align:right;}
 
-  /* ---------------- work ---------------- */
-  .work{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,34px);}
-  .proj{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;transition:opacity .25s;}
-  .proj .idx{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;}
-  .proj .idx .num{font-family:'Instrument Serif',Georgia,serif;font-size:15px;color:var(--ink);}
-  .proj .idx .plus{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute);transition:color .2s,transform .2s;}
-  .proj:hover .idx .plus{color:var(--ink);transform:rotate(90deg);}
-  .thumb{border:1px solid var(--line);background:var(--paper-2);aspect-ratio:16/11;display:grid;place-items:center;overflow:hidden;position:relative;}
-  .thumb img{width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1) contrast(1.05);transition:filter .55s ease,transform .6s ease;}
-  .proj:hover .thumb img{filter:none;transform:scale(1.015);}
-  .proj h3{margin-top:15px;font-size:15px;font-weight:600;letter-spacing:-.012em;background-image:linear-gradient(var(--ink),var(--ink));background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .35s ease;display:inline;}
-  a.proj:hover h3{background-size:100% 1px;}
-  .proj .role{margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);}
-  .proj p.desc{margin-top:10px;font-size:12.5px;line-height:1.78;color:var(--ink-2);}
-  .proj .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;}
-  .proj .tags span{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--mute);}
-  .proj .open{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:15px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s;}
-  .proj .open .arw{transition:transform .2s;}
-  a.proj:hover .open{color:var(--ink);}
-  a.proj:hover .open .arw{transform:translateX(3px);}
+  /* ---------------- work slider ---------------- */
+  .slider-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:14px;}
+  .slider-meta{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);}
+  .slider-meta b{color:var(--ink);font-weight:500;}
+  .slider-ctrl{display:flex;align-items:center;gap:10px;}
+  .slider-ctrl button{width:36px;height:36px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:13px;line-height:1;display:grid;place-items:center;transition:background .2s,color .2s,transform .2s;}
+  .slider-ctrl button:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px);}
+  .slider-ctrl button[disabled]{opacity:.25;pointer-events:none;}
 
-  .proj.feature{grid-column:1/-1;display:grid;grid-template-columns:1.32fr .68fr;gap:clamp(20px,3vw,40px);align-items:start;}
-  .proj.feature .thumb{aspect-ratio:16/9.4;}
-  .proj.feature .body{display:flex;flex-direction:column;height:100%;}
-  .proj.feature h3{font-size:clamp(18px,2.1vw,26px);font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.15;margin-top:4px;}
-  .proj.feature p.desc{font-size:13px;line-height:1.85;}
+  .slider-track{display:flex;gap:clamp(14px,1.8vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 2px 26px;scrollbar-width:none;-ms-overflow-style:none;}
+  .slider-track::-webkit-scrollbar{display:none;}
+
+  .slide{flex:0 0 clamp(248px,31vw,352px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:12px 12px 16px;position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .45s ease,background .3s ease;}
+  .slide.lead{flex:0 0 clamp(300px,43vw,560px);}
+  .slider-track .slide:hover,.slider-track .slide:focus-visible{transform:translateY(-8px) scale(1.025);border-color:var(--ink);box-shadow:0 22px 46px -24px rgba(0,0,0,.45);z-index:4;}
+  .slider-track .slide:focus-visible{outline:none;}
+  .slide .shot{overflow:hidden;border:1px solid var(--line);background:var(--paper-2);aspect-ratio:16/11;flex:1 1 auto;min-height:0;display:grid;place-items:center;position:relative;}
+  .slide .open{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .25s;}
+  .slide.lead .shot{aspect-ratio:16/9.4;}
+  .slide .shot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .55s ease,transform .8s cubic-bezier(.2,.7,.2,1);}
+  .slide:hover .shot img{filter:none;transform:scale(1.07);}
+  .slide .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);transform:translateX(-130%);transition:transform .85s ease;pointer-events:none;}
+  .slide:hover .shot::after{transform:translateX(130%);}
+  .slide .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;}
+  .slide .num{font-family:'Instrument Serif',Georgia,serif;font-size:15px;letter-spacing:.02em;}
+  .slide .go{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mute);transition:color .25s,transform .3s;}
+  .slide:hover .go{color:var(--ink);transform:translateX(3px);}
+  .slide h3{margin-top:14px;font-size:15px;font-weight:600;letter-spacing:-.012em;line-height:1.32;}
+  .slide.lead h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(19px,2vw,26px);line-height:1.14;letter-spacing:-.01em;margin-top:12px;}
+  .slide .role{margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);}
+  .slide p.desc{margin-top:9px;font-size:12.5px;line-height:1.75;color:var(--ink-2);}
+  .slide .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+  .slide .tags span{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--mute);}
+  .slide:hover .open{color:var(--ink);}
+  .slide .open .arw{transition:transform .25s;}
+  .slide:hover .open .arw{transform:translateX(3px);}
+  .slide:hover .tags span{border-color:var(--ink);color:var(--ink);}
+  .slide.soon{background:var(--paper-2);border-style:dashed;}
+  .slide.soon .shot{background:var(--paper);}
+  .slide.soon .go{font-size:9px;letter-spacing:.14em;text-transform:uppercase;}
+  .slider-track .slide.soon:hover{transform:translateY(-4px);box-shadow:none;border-color:var(--mute);}
+  .slide.soon:hover .shot img{filter:grayscale(.35);transform:scale(1.02);}
 
   /* monochrome wireframe art */
   .art-phone{height:62%;width:auto;aspect-ratio:9/16.4;background:var(--paper);border:1px solid var(--ink);padding:8px 7px;display:flex;flex-direction:column;gap:5px;}
@@ -228,11 +247,13 @@
   }
   @media (max-width:1000px){
     .wrap{padding:0 28px;}
-    .nav-links{display:none;}
+    .nav-in{height:auto;flex-wrap:wrap;padding:10px 0 0;}
+    .nav-links{order:3;display:flex;width:100%;overflow-x:auto;gap:2px;padding:4px 0 8px;margin-left:-8px;scrollbar-width:none;}
+    .nav-links::-webkit-scrollbar{display:none;}
+    .nav-links a{font-size:9.5px;padding:5px 8px;white-space:nowrap;}
     .hero-body{grid-template-columns:1fr;}
     .portrait{max-width:330px;}
     .profile{grid-template-columns:1fr;gap:24px;}
-    .proj.feature{grid-template-columns:1fr;}
     .skills{grid-template-columns:1fr;}
     .beyond{grid-template-columns:1fr;}
     .contact-grid{grid-template-columns:1fr;}
@@ -240,14 +261,18 @@
   @media (max-width:680px){
     body{font-size:14.5px;}
     .wrap{padding:0 20px;}
-    .nav-in{height:58px;}
+    .nav-in{height:auto;padding:8px 0 0;}
+    .brand{padding:4px 0;}
     .brand .sub{display:none;}
     .nav-status .mono{display:none;}
     .display{font-size:clamp(42px,13vw,68px);}
+    .slider-ctrl button{width:34px;height:34px;}
     .display .tag{transform:none;max-width:none;margin-top:10px;font-size:15px;}
     .strip{grid-template-columns:1fr 1fr;}
     .strip > li:nth-child(3){grid-column:1/-1;border-left:none;padding-left:0;border-top:1px solid var(--line);}
-    .work{grid-template-columns:1fr;}
+    .slider-track{padding-bottom:16px;scroll-snap-type:x proximity;}
+    .slide{flex:0 0 74%;}
+    .slide.lead{flex:0 0 86%;}
     .sec-head .aside{display:none;}
     .tl{grid-template-columns:1fr;gap:8px;}
     .edu{flex-direction:column;}
@@ -269,8 +294,8 @@
       <span class="sub">UX/UI Designer</span>
     </a>
     <nav class="nav-links">
-      <a href="#profile">Profile</a>
       <a href="#work">Work</a>
+      <a href="#profile">Profile</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -283,8 +308,8 @@
 </header>
 
 <aside class="rail" aria-hidden="true">
-  <a href="#profile" data-rail="profile"><i></i><span>Profile</span></a>
   <a href="#work" data-rail="work"><i></i><span>Work</span></a>
+  <a href="#profile" data-rail="profile"><i></i><span>Profile</span></a>
   <a href="#experience" data-rail="experience"><i></i><span>Experience</span></a>
   <a href="#skills" data-rail="skills"><i></i><span>Skills</span></a>
   <a href="#beyond" data-rail="beyond"><i></i><span>Beyond</span></a>
@@ -306,7 +331,9 @@
     </h1>
 
     <div class="hero-body">
-      <div>
+      <div class="intro-copy">
+        <div class="mono">Introduction</div>
+        <p class="big-intro">Hello — I’m <b>Vong</b>, a UX/UI designer who starts from the system, then works down to the detail.</p>
         <p class="lead">
           I design digital products where the structure is as clear as the surface —
           <b>design systems, mobile apps and CMS platforms</b> for pharmacy and healthcare.
@@ -349,7 +376,7 @@
 <section class="block" id="profile">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="n">01</span>
+      <span class="n">02</span>
       <h2>Profile</h2>
       <span class="aside">A short introduction</span>
     </div>
@@ -389,40 +416,41 @@
 <section class="block" id="work">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="n">02</span>
+      <span class="n">01</span>
       <h2>Selected work</h2>
-      <span class="aside">Bangkok Drugstore · 2023—2026</span>
+      <span class="aside">Slide the track · 08 projects</span>
     </div>
 
-    <div class="work">
-      <a class="proj feature reveal" href="work/webx.html">
-        <div class="thumb">
+    <div class="slider-bar">
+      <div class="slider-meta"><b id="slideNow">01</b> / 08 — Selected work</div>
+      <div class="slider-ctrl">
+        <button id="prevSlide" type="button" aria-label="Previous project">←</button>
+        <button id="nextSlide" type="button" aria-label="Next project">→</button>
+      </div>
+    </div>
+
+    <div class="slider-track" id="slider" tabindex="0" role="region" aria-label="Selected projects, use the arrow keys to move">
+
+      <a class="slide lead reveal" href="work/webx.html">
+        <div class="top"><span class="num serif">01 / Featured</span><span class="go">→</span></div>
+        <div class="shot">
           <img src="webx.png" alt="WebRx 2.0 backoffice: login, home dashboard with chat and order queue, customer list and order detail with the prescription card" loading="lazy" />
         </div>
-        <div class="body">
-          <div class="idx">
-            <span class="num serif">01 / Featured</span>
-            <span class="plus">+</span>
-          </div>
-          <h3>WebRx 2.0 — CMS backoffice</h3>
-          <div class="role">Information architecture · 2025</div>
-          <p class="desc">
-            Reworked the backoffice structure and built a permission matrix for three roles:
-            admin, pharmacist and staff — so each person sees only the work that belongs to them.
-            Home brings chat and the order queue together, and the order detail holds the
-            prescription card, customer record and call status on one screen.
-          </p>
-          <div class="tags"><span>Web</span><span>CMS</span><span>IA</span></div>
-          <span class="open">View project <span class="arw">→</span></span>
-        </div>
+        <h3>WebRx 2.0 — CMS backoffice</h3>
+        <div class="role">Information architecture · 2025</div>
+        <p class="desc">
+          Reworked the backoffice structure and built a permission matrix for three roles:
+          admin, pharmacist and staff — so each person sees only the work that belongs to them.
+          Home brings chat and the order queue together, and the order detail holds the
+          prescription card, customer record and call status on one screen.
+        </p>
+        <div class="tags"><span>Web</span><span>CMS</span><span>IA</span></div>
+        <span class="open">View project <span class="arw">→</span></span>
       </a>
 
-      <article class="proj reveal">
-        <div class="idx">
-          <span class="num serif">02</span>
-          <span class="plus">+</span>
-        </div>
-        <div class="thumb">
+      <article class="slide soon reveal">
+        <div class="top"><span class="num serif">02</span><span class="go">In progress</span></div>
+        <div class="shot">
           <div class="art-phone">
             <div class="h"></div>
             <div class="l"></div><div class="l s"></div>
@@ -439,12 +467,9 @@
         <div class="tags"><span>Mobile</span><span>OCR</span><span>Flow</span></div>
       </article>
 
-      <article class="proj reveal">
-        <div class="idx">
-          <span class="num serif">03</span>
-          <span class="plus">+</span>
-        </div>
-        <div class="thumb">
+      <article class="slide soon reveal">
+        <div class="top"><span class="num serif">03</span><span class="go">In progress</span></div>
+        <div class="shot">
           <div class="art-sys"><i></i><i></i><i></i><i></i></div>
         </div>
         <h3>Design system</h3>
@@ -456,16 +481,13 @@
         <div class="tags"><span>System</span><span>Components</span><span>Motion</span></div>
       </article>
 
-      <a class="proj reveal" href="work/reminder.html">
-        <div class="idx">
-          <span class="num serif">04</span>
-          <span class="plus">+</span>
-        </div>
-        <div class="thumb">
+      <a class="slide reveal" href="work/reminder.html">
+        <div class="top"><span class="num serif">04</span><span class="go">→</span></div>
+        <div class="shot">
           <img src="medical-reminder.png" alt="Medical reminder flow: skipping a dose leaves the 08:30 time marked as skipped, a delete confirmation for the medication, and the schedule that follows" loading="lazy" />
         </div>
         <h3>Medical Reminder — mobile app</h3>
-        <div class="role">Interaction design · Bangkok Drugstore</div>
+        <div class="role">Interaction design</div>
         <p class="desc">
           A reminder flow inside the pharmacy app: the day’s medication card, add a past prescription
           from ORD history, edit a dose time, skip one dose, or delete a medication — each action
@@ -475,92 +497,69 @@
         <span class="open">View project <span class="arw">→</span></span>
       </a>
 
-      <a class="proj reveal" href="work/search.html">
-        <div class="idx">
-          <span class="num serif">05</span>
-          <span class="plus">+</span>
-        </div>
-        <div class="thumb">
+      <a class="slide reveal" href="work/search.html">
+        <div class="top"><span class="num serif">05</span><span class="go">→</span></div>
+        <div class="shot">
           <img src="search.png" alt="Product search: results grid with recent searches, advanced search by indication, the filter drawer and a suggestion list with the matched keyword highlighted" loading="lazy" />
         </div>
         <h3>One search — product search</h3>
         <div class="role">UX research · usability testing</div>
         <p class="desc">
-          Research and usability testing both pointed to a single search box. The internal database
-          and years of established search habits made a full merge impossible in the two weeks
-          admin allowed, so the design keeps one entry point and carries the rest in panels: recent
-          searches, suggestions with the matched keyword highlighted, an expandable advanced search
-          (indication, flavour, advice, ingredients) and a filter drawer for dosage form, patient
-          group, price, promotions and stock. Coordinating with the team that owned the database
-          shaped the scope as much as the screens did.
+          Research pointed to a single search box. The database and years of search habits made a
+          full merge impossible in two weeks, so the design keeps one entry point and carries the
+          rest in panels: recent searches, suggestions, advanced search and a filter drawer.
         </p>
         <div class="tags"><span>Search</span><span>Filters</span><span>Research</span></div>
         <span class="open">View project <span class="arw">→</span></span>
       </a>
 
-      <a class="proj reveal" href="work/health.html">
-        <div class="idx">
-          <span class="num serif">06</span>
-          <span class="plus">+</span>
-        </div>
-        <div class="thumb">
+      <a class="slide reveal" href="work/health.html">
+        <div class="top"><span class="num serif">06</span><span class="go">→</span></div>
+        <div class="shot">
           <img src="health-calendar.png" alt="Health Calendar UI: profile with health information, month calendar of measurements and events, day view with blood pressure and weight, and record forms" loading="lazy" />
         </div>
         <h3>Health Calendar — mobile app</h3>
-        <div class="role">Product design · Bangkok Drugstore</div>
+        <div class="role">Product design</div>
         <p class="desc">
-          A health calendar inside the pharmacy app, designed from lo-fi wireframes up. A profile
-          holds height, weight, blood type and allergies; readings such as blood pressure and weight
-          are recorded against a date, and the month shows measurements, events and medication
-          appointments as separate marks. Entries are checked against a normal range before saving,
-          statistics follow a week, month or year, events can carry a reminder, and the record can
-          be shared with a doctor as a PDF.
+          A health calendar built from lo-fi wireframes up. A profile holds height, weight, blood
+          type and allergies; readings are recorded against a date, and the month shows measurements,
+          events and medication appointments as separate marks.
         </p>
         <div class="tags"><span>Mobile</span><span>Health records</span><span>Data viz</span></div>
         <span class="open">View project <span class="arw">→</span></span>
       </a>
 
-      <a class="proj reveal" href="work/coupon.html">
-        <div class="idx">
-          <span class="num serif">07</span>
-          <span class="plus">+</span>
-        </div>
-        <div class="thumb">
+      <a class="slide reveal" href="work/coupon.html">
+        <div class="top"><span class="num serif">07</span><span class="go">→</span></div>
+        <div class="shot">
           <img src="mascot-coupon.png" alt="Mega Sale coupon art: the mascot's face cropped at the left edge, MEGA SALE / MEGA HEALTH in bouncy letters, a large 50% and the line ส่วนลดเมื่อซื้อสินค้าครบ 500.-" loading="lazy" />
         </div>
         <h3>Mascot &amp; coupon art — campaign</h3>
-        <div class="role">Art direction · Bangkok Drugstore</div>
+        <div class="role">Art direction</div>
         <p class="desc">
           A first campaign for a new mascot, drawn as a coupon piece. The composition borrows the
           manga-cover move of showing only half the face, so the character reads as looking at a
-          world wider than the frame — curious, open, still exploring. The idea behind it is the
-          mascot as a companion who looks after you. What the artwork could not decide is where the
-          mascot stands: its positioning was still open when the coupon shipped, and that
-          caring-companion side had not reached the work yet.
+          world wider than the frame.
         </p>
         <div class="tags"><span>Art direction</span><span>Campaign</span><span>Mascot</span></div>
         <span class="open">View project <span class="arw">→</span></span>
       </a>
 
-      <a class="proj reveal" href="work/process.html">
-        <div class="idx">
-          <span class="num serif">08</span>
-          <span class="plus">+</span>
-        </div>
-        <div class="thumb">
+      <a class="slide reveal" href="work/process.html">
+        <div class="top"><span class="num serif">08</span><span class="go">→</span></div>
+        <div class="shot">
           <img src="work/img/process-board-1.jpg" alt="FigJam process board: define the objective, then research and analyse" loading="lazy" />
         </div>
         <h3>Design process — app board</h3>
         <div class="role">Research · FigJam</div>
         <p class="desc">
           The working board behind the pharmacy app: the objective written down first, research and
-          analysis next, the opportunity the team chose to chase, the references behind it, and the
-          campaign plan that followed. The messy version of the projects above — the part that
-          happens before the screens look tidy.
+          analysis next, the opportunity the team chose to chase, and the campaign plan that followed.
         </p>
         <div class="tags"><span>Process</span><span>Research</span><span>FigJam</span></div>
         <span class="open">View project <span class="arw">→</span></span>
       </a>
+
     </div>
   </div>
 </section>
@@ -746,10 +745,47 @@
       railLinks.forEach((a) => a.classList.toggle('on', a.dataset.rail === e.target.id));
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
-  ['profile','work','experience','skills','beyond','contact'].forEach((id) => {
+  ['work','profile','experience','skills','beyond','contact'].forEach((id) => {
     const s = document.getElementById(id);
     if (s) spy.observe(s);
   });
+
+  /* ---- project slide track ---- */
+  const track = document.getElementById('slider');
+  if (track) {
+    const cards = [...track.querySelectorAll('.slide')];
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    const nowEl = document.getElementById('slideNow');
+    const pos = (c) => c.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    const current = () => {
+      let best = 0, dist = Infinity;
+      cards.forEach((c, i) => {
+        const d = Math.abs(pos(c) - track.scrollLeft);
+        if (d < dist) { dist = d; best = i; }
+      });
+      return best;
+    };
+    const step = (dir) => {
+      const i = Math.min(cards.length - 1, Math.max(0, current() + dir));
+      track.scrollTo({ left: pos(cards[i]), behavior: 'smooth' });
+    };
+    const sync = () => {
+      const i = current();
+      nowEl.textContent = String(i + 1).padStart(2, '0');
+      prevBtn.disabled = i === 0 && track.scrollLeft < 6;
+      nextBtn.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 6;
+    };
+    prevBtn.addEventListener('click', () => step(-1));
+    nextBtn.addEventListener('click', () => step(1));
+    track.addEventListener('scroll', sync, { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    window.addEventListener('resize', sync);
+    sync();
+  }
 </script>
 </body>
 </html>
