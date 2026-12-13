@@ -17,7 +17,7 @@ jobs:
           set -e
           B=https://vongsathorn-portfolio-1bcxt4.freebuff.page
           for f in \
-            index.html resume.pdf \
+            index.html theme.css resume.pdf \
             portrait.png webx.png search.png health-calendar.png medical-reminder.png mascot-coupon.png \
             work/site.css \
             work/webx.html work/search.html work/reminder.html work/health.html work/coupon.html work/process.html \
