@@ -59,20 +59,29 @@
 
   /* portrait collage */
   .poster{position:relative;justify-self:end;width:min(100%,404px);z-index:2;}
+  /* square die-cut sticker frame: thick bone stroke, hard corners */
   .disc{
-    position:relative;border-radius:50%;background:var(--bone);padding:9px;
-    box-shadow:0 0 0 4px var(--red),14px 14px 0 -2px rgba(255,45,31,.24);
-    transform:rotate(-3deg);transition:transform .55s cubic-bezier(.2,.7,.2,1);
+    position:relative;border-radius:0;background:var(--bone);padding:11px;
+    box-shadow:0 0 0 3px var(--black),0 0 0 7px var(--bone),14px 14px 0 7px var(--red);
+    transform:rotate(-2.2deg);transition:transform .55s cubic-bezier(.2,.7,.2,1);
   }
-  .poster:hover .disc{transform:rotate(1.5deg) scale(1.01);}
-  .photos{position:relative;overflow:hidden;border-radius:50%;aspect-ratio:1/1;background:var(--bone);}
+  .poster:hover .disc{transform:rotate(0) scale(1.012);}
+  .photos{
+    position:relative;overflow:hidden;border-radius:0;aspect-ratio:4/5;background:var(--red);
+    isolation:isolate;
+  }
+  .photos::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(rgba(11,11,11,.42) 1.05px,transparent 1.35px);
+    background-size:6px 6px;opacity:.55;
+  }
   .photos img{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;
-    filter:grayscale(1) contrast(1.08);opacity:0;transform:scale(1.04);
-    transition:opacity .9s ease,transform 1.4s ease,filter .6s ease;
+    position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+    filter:grayscale(1) contrast(1.06);opacity:0;transform:scale(1.05);
+    transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s ease;
   }
   .photos img.on{opacity:1;transform:none;}
-  .poster:hover .photos img.on{filter:grayscale(.15) contrast(1.12) sepia(.35) hue-rotate(-26deg) saturate(3.2);}
+  .poster:hover .photos img.on{filter:grayscale(.1) contrast(1.1) sepia(.3) hue-rotate(-24deg) saturate(2.6);}
   .poster .tape.t1{top:-11px;left:6%;transform:rotate(-9deg);}
   .poster .tape.t2{bottom:38px;right:-16px;width:86px;transform:rotate(8deg);}
   .psticker{
@@ -84,8 +93,8 @@
   .pmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:9px;}
   .pmeta .mono{font-size:8px;}
   .pdots{display:flex;gap:5px;}
-  .pdots button{width:16px;height:8px;border:1px solid var(--bone);background:transparent;padding:0;cursor:pointer;transition:background .2s,border-color .2s;}
-  .pdots button.on{background:var(--red);border-color:var(--red);}
+  .pdots button{width:16px;height:8px;border:1px solid var(--bone);background:transparent;padding:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;}
+  .pdots button.on{background:var(--red);border-color:var(--red);transform:scaleY(1.35);}
   .pdots button:hover{border-color:var(--red);}
   .swatch{display:flex;align-items:center;gap:10px;margin-top:11px;}
   .swatch i{width:34px;height:21px;background:var(--red);border:1px solid var(--bone);display:block;flex:none;}
@@ -367,7 +376,7 @@
         </div>
       </div>
 
-      <figure class="poster reveal">
+      <figure class="poster reveal rv-zoom">
         <span class="vtext" aria-hidden="true">Portfolio · 2026</span>
         <div class="tape t1" aria-hidden="true"></div>
         <div class="tape t2" aria-hidden="true"></div>
@@ -420,7 +429,7 @@
 <!-- WORK -->
 <section class="block" id="work">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head reveal rv-clip">
       <span class="n">01</span>
       <h2>Selected work</h2>
       <span class="aside">Slide the track · 08 projects</span>
@@ -572,21 +581,21 @@
 <!-- PROFILE -->
 <section class="block" id="profile">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head reveal rv-clip">
       <span class="n">02</span>
       <h2>Profile</h2>
       <span class="aside">A short introduction</span>
     </div>
 
     <div class="profile">
-      <div class="reveal">
+      <div class="reveal rv-left">
         <p class="pq">
           A computer science graduate who chose <em>design</em> — and kept the developer’s
           habit of asking how everything is built.
         </p>
         <span class="pmark">Systems first · details always ↗</span>
       </div>
-      <div class="pbody reveal">
+      <div class="pbody reveal rv-right">
         <p>
           I started in computer science at KMUTNB, then spent a year building both front-end and
           back-end for a laboratory tool at Chulalongkorn University. That background still shapes how
@@ -613,14 +622,14 @@
 <!-- EXPERIENCE -->
 <section class="block" id="experience">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head reveal rv-clip">
       <span class="n">03</span>
       <h2>Experience</h2>
       <span class="aside">2022 — 2026</span>
     </div>
 
     <div class="timeline">
-      <div class="tl reveal">
+      <div class="tl reveal rv-left">
         <div class="when">2023 — 2026</div>
         <div>
           <h3>Junior UX/UI Designer</h3>
@@ -637,7 +646,7 @@
         </div>
       </div>
 
-      <div class="tl reveal">
+      <div class="tl reveal rv-left">
         <div class="when">2022 — 2023</div>
         <div>
           <h3>Junior Full Stack Developer</h3>
@@ -650,7 +659,7 @@
         </div>
       </div>
 
-      <div class="tl reveal">
+      <div class="tl reveal rv-left">
         <div class="when">2019 — 2023</div>
         <div>
           <h3>B.Sc. Computer Science &amp; Technology</h3>
@@ -664,14 +673,14 @@
 <!-- SKILLS -->
 <section class="block" id="skills">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head reveal rv-clip">
       <span class="n">04</span>
       <h2>Skills &amp; toolkit</h2>
       <span class="aside">Where I’m strongest</span>
     </div>
 
     <div class="skills">
-      <ul class="skill-list reveal">
+      <ul class="skill-list reveal rv-left">
         <li><span class="nm">UI / UX Design</span><span class="lv">Core</span><span class="bar"><i style="width:94%"></i></span></li>
         <li><span class="nm">Design systems &amp; components</span><span class="lv">Core</span><span class="bar"><i style="width:90%"></i></span></li>
         <li><span class="nm">UX research &amp; flows</span><span class="lv">Strong</span><span class="bar"><i style="width:76%"></i></span></li>
@@ -680,7 +689,7 @@
         <li><span class="nm">CMS &amp; backoffice structure</span><span class="lv">Working</span><span class="bar"><i style="width:54%"></i></span></li>
       </ul>
 
-      <div class="toolbox reveal">
+      <div class="toolbox reveal rv-zoom">
         <div class="tape" style="top:-12px;left:32%;transform:rotate(-6deg);" aria-hidden="true"></div>
         <div class="mono">Daily tools</div>
         <div class="tools">
@@ -699,24 +708,24 @@
 <!-- BEYOND -->
 <section class="block" id="beyond">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head reveal rv-clip">
       <span class="n">05</span>
       <h2>Beyond the screen</h2>
       <span class="aside">Esports &amp; other habits</span>
     </div>
 
     <div class="beyond">
-      <div class="bcard reveal">
+      <div class="bcard reveal rv-zoom">
         <div class="rk">#4 / 128</div>
         <h4>League of Legends — University</h4>
         <p>4th place of 128 teams · jungle role · 2nd year</p>
       </div>
-      <div class="bcard reveal">
+      <div class="bcard reveal rv-zoom">
         <div class="rk">2nd / 34</div>
         <h4>ARAM Tournament</h4>
         <p>Runner-up of 34 teams · support role · grade 10</p>
       </div>
-      <div class="bcard reveal">
+      <div class="bcard reveal rv-zoom">
         <div class="rk">Top 8 / 16</div>
         <h4>AIS eSports (Bo3)</h4>
         <p>Quarter-finalist of 16 teams · jungle role · 1st year</p>
@@ -777,14 +786,45 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* stagger siblings of the same group so a row arrives one step at a time */
+  const groups = new Map();
+  document.querySelectorAll('.reveal').forEach((el) => {
+    const key = el.parentElement;
+    const n = groups.get(key) || 0;
+    groups.set(key, n + 1);
+    if (n && !reduce) {
+      const delay = Math.min(n * 90, 450);
+      el.style.transitionDelay = delay + 'ms';
+      el.addEventListener('transitionend', function clear() {
+        el.style.transitionDelay = '';
+        el.removeEventListener('transitionend', clear);
+      });
+    }
+  });
+
   const rev = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add('in');
       rev.unobserve(e.target);
     });
-  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
   document.querySelectorAll('.reveal').forEach((el) => rev.observe(el));
+
+  /* the giant ghost word drifts a little as the cover scrolls away */
+  const ghost = document.querySelector('.ghost');
+  if (ghost && !reduce) {
+    let raf = null;
+    const drift = () => {
+      raf = null;
+      const y = Math.min(window.scrollY, window.innerHeight);
+      ghost.style.transform = 'rotate(-8deg) translate3d(0,' + (y * 0.14).toFixed(1) + 'px,0)';
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(drift); }, { passive: true });
+    drift();
+  }
 
   const railLinks = [...document.querySelectorAll('.rail a')];
   const spy = new IntersectionObserver((entries) => {
@@ -809,10 +849,13 @@
       pics.forEach((im, k) => im.classList.toggle('on', k === i));
       dotBox.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
     };
+    const DWELL = 3000;
     const start = () => {
       clearInterval(timer);
-      if (pics.length > 1) timer = setInterval(() => show((at + 1) % pics.length), 4200);
+      if (pics.length > 1) timer = setInterval(() => show((at + 1) % pics.length), DWELL);
     };
+    frame.addEventListener('mouseenter', () => clearInterval(timer));
+    frame.addEventListener('mouseleave', start);
     pics.forEach((im, i) => {
       const b = document.createElement('button');
       b.type = 'button';
