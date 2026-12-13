@@ -1,0 +1,48 @@
+name: mirror site
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy files from the live site
+        run: |
+          set -e
+          B=https://vongsathorn-portfolio-1bcxt4.freebuff.page
+          for f in \
+            index.html resume.pdf \
+            portrait.png webx.png search.png health-calendar.png medical-reminder.png mascot-coupon.png \
+            work/site.css \
+            work/webx.html work/search.html work/reminder.html work/health.html work/coupon.html work/process.html \
+            work/img/coupon-banner.jpg work/img/coupon-mascot.jpg work/img/coupon-merch.jpg \
+            work/img/coupon-variant-6.jpg work/img/coupon-variant-7.jpg work/img/coupon-variant-8.jpg \
+            work/img/coupon-variant-9.jpg work/img/coupon-variant-10.jpg work/img/coupon-variant-11.jpg \
+            work/img/health-ui.jpg work/img/health-wireframe.jpg \
+            work/img/process-board-1.jpg work/img/process-board-2.jpg work/img/process-board-3.jpg \
+            work/img/reminder-add.jpg work/img/reminder-delete.jpg work/img/reminder-flow-1.jpg \
+            work/img/reminder-flow-2.jpg work/img/reminder-skip.jpg \
+            work/img/search-advanced-results.jpg work/img/search-advanced.jpg work/img/search-filter-2.jpg \
+            work/img/search-filter.jpg work/img/search-grid-2.jpg work/img/search-grid.jpg \
+            work/img/search-results.jpg work/img/search-suggest-en.jpg work/img/search-suggest-th.jpg \
+            work/img/webx-checkout.jpg work/img/webx-customers.jpg work/img/webx-home.jpg \
+            work/img/webx-login.jpg work/img/webx-order.jpg
+          do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL --retry 3 --retry-delay 2 "$B/$f" -o "$f"
+            echo "got $f ($(wc -c < "$f") bytes)"
+          done
+          touch .nojekyll
+      - name: Commit the copied files
+        run: |
+          git config user.name "Site mirror"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Mirror site files from the live site" || echo "nothing to commit"
+          git push
