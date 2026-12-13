@@ -240,8 +240,22 @@
   .skill-list li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;padding:11px 0;border-bottom:1px solid var(--line);}
   .skill-list .nm{font-size:13px;font-weight:500;}
   .skill-list .lv{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);}
-  .bar{grid-column:1/-1;height:4px;background:var(--line);}
-  .bar i{display:block;height:100%;background:var(--red);}
+  .bar{grid-column:1/-1;height:4px;background:var(--line);position:relative;overflow:hidden;}
+  .bar i{
+    display:block;height:100%;width:0;background:var(--red);position:relative;
+    transition:width 1.35s cubic-bezier(.22,.68,.2,1);transition-delay:var(--bd,0ms);
+  }
+  .bar i::after{
+    content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(243,239,230,.55),transparent);
+    transform:translateX(-100%);animation:barSweep 2.6s ease-in-out infinite;
+  }
+  @keyframes barSweep{0%{transform:translateX(-100%);}55%,100%{transform:translateX(220%);}}
+  .skill-list.in .bar i{width:var(--w,0%);}
+  .skill-list.in .bar i::after{animation-delay:.9s;}
+  @media (prefers-reduced-motion:reduce){
+    .bar i{width:var(--w,0%)!important;transition:none;}
+    .bar i::after{animation:none;}
+  }
   .toolbox{background:var(--bone);color:var(--black);padding:22px;transform:rotate(-1.4deg);box-shadow:11px 11px 0 var(--red);position:relative;}
   .toolbox .mono{color:#5d594f;}
   .toolbox .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;}
@@ -888,6 +902,14 @@
         el.removeEventListener('transitionend', clear);
       });
     }
+  });
+
+  /* skill bars: remember the target width, then fill it when the list arrives */
+  document.querySelectorAll('.skill-list .bar i').forEach((bar, i) => {
+    const target = bar.style.width || '0%';
+    bar.style.setProperty('--w', target);
+    bar.style.setProperty('--bd', Math.min(i * 110, 550) + 'ms');
+    bar.style.width = '';
   });
 
   const rev = new IntersectionObserver((entries) => {
