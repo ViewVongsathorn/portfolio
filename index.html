@@ -19,6 +19,7 @@
   .nav-links{display:flex;gap:2px;}
   .nav-links a{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);padding:8px 9px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
   .nav-links a:hover{color:var(--bone);border-color:var(--red);}
+  .nav-links a.on{color:var(--black);background:var(--red);border-color:var(--red);}
   .nav-open{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);white-space:nowrap;}
   .nav-open i{width:8px;height:8px;background:var(--red);animation:blink 1.7s steps(2,end) infinite;}
   @keyframes blink{50%{opacity:.12;}}
@@ -66,6 +67,14 @@
     transform:rotate(-2.2deg);transition:transform .55s cubic-bezier(.2,.7,.2,1);
   }
   .poster:hover .disc{transform:rotate(0) scale(1.012);}
+  .photos{cursor:pointer;}
+  .photos::after{
+    content:"Color on hover";position:absolute;left:0;bottom:0;z-index:3;
+    font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;
+    background:var(--black);color:var(--bone);padding:3px 6px;opacity:.72;
+    transition:opacity .3s,background .3s,color .3s;
+  }
+  .poster:hover .photos::after{opacity:0;}
   .photos{
     position:relative;overflow:hidden;border-radius:0;aspect-ratio:4/5;background:var(--red);
     isolation:isolate;
@@ -81,7 +90,12 @@
     transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s ease;
   }
   .photos img.on{opacity:1;transform:none;}
-  .poster:hover .photos img.on{filter:grayscale(.1) contrast(1.1) sepia(.3) hue-rotate(-24deg) saturate(2.6);}
+  .ph-color{
+    position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+    background-size:contain;background-position:center bottom;background-repeat:no-repeat;
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .poster:hover .ph-color,.photos.colored .ph-color{opacity:1;}
   .poster .tape.t1{top:-11px;left:6%;transform:rotate(-9deg);}
   .poster .tape.t2{bottom:38px;right:-16px;width:86px;transform:rotate(8deg);}
   .psticker{
@@ -272,6 +286,46 @@
   .foot-links a{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);}
   .foot-links a:hover{color:var(--red);}
 
+  /* ============ education ============ */
+  .edugrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(16px,2.4vw,26px);}
+  .edcard{
+    position:relative;background:var(--bone);color:var(--black);border:2px solid var(--black);
+    box-shadow:10px 10px 0 var(--red);padding:20px 20px 22px;transform:rotate(-1deg);
+    transform-origin:center bottom;
+    transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;
+  }
+  .edcard:nth-child(even){transform:rotate(1deg);box-shadow:10px 10px 0 var(--black-2),10px 10px 0 2px var(--line-2);}
+  .edcard.reveal.in{transform:rotate(-1deg);}
+  .edcard.reveal.in:nth-child(even){transform:rotate(1deg);}
+  .edcard:hover,.edcard.reveal.in:hover{transform:translateY(-8px) rotate(0);box-shadow:14px 16px 0 var(--red);}
+  .edcard:nth-child(even):hover{box-shadow:14px 16px 0 var(--line-2);}
+  .ed-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(11,11,11,.22);padding-bottom:9px;}
+  .ed-top .mono{color:#5d594f;}
+  .ed-yr{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;background:var(--black);color:var(--bone);padding:3px 7px;white-space:nowrap;}
+  .edcard h3{margin-top:13px;font-family:var(--disp);text-transform:uppercase;font-weight:400;font-size:clamp(22px,2.6vw,33px);line-height:.96;letter-spacing:.01em;}
+  .ed-org{margin-top:8px;font-family:var(--mono);font-size:8.5px;line-height:1.6;letter-spacing:.1em;text-transform:uppercase;color:#5d594f;}
+  .edcard p{margin-top:12px;font-size:12px;line-height:1.72;color:#3a3833;}
+  .edcard .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;}
+  .edcard .tags span{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--black);padding:3px 7px;transition:background .2s,border-color .2s;}
+  .edcard:hover .tags span{background:var(--red);border-color:var(--red);}
+
+  /* ============ background art behind the page ============ */
+  .bgart{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s ease;}
+  .bgart.show{opacity:1;}
+  .bgart img{
+    position:absolute;right:10%;top:50%;transform:translateY(-50%);height:76vh;width:auto;max-width:none;
+    filter:saturate(.9) contrast(.95) blur(2px);mix-blend-mode:screen;opacity:.4;
+    -webkit-mask-image:radial-gradient(circle 270px at var(--mx,50%) var(--my,50%),#000 0,#000 34%,transparent 100%);
+    mask-image:radial-gradient(circle 270px at var(--mx,50%) var(--my,50%),#000 0,#000 34%,transparent 100%);
+  }
+  body > *:not(.bgart):not(.grain):not(.rail):not(.nav):not(script){position:relative;z-index:1;}
+  section[id],div[id]{scroll-margin-top:76px;}
+
+  @media (max-width:1040px){
+    .edugrid{grid-template-columns:1fr;}
+    .bgart{display:none;}
+  }
+
   @media (min-width:1380px){
     .rail{display:flex;}
     .wrap{padding:0 64px;}
@@ -308,6 +362,7 @@
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<div class="bgart" id="bgArt" aria-hidden="true"><img src="portrait-color.png" alt="" /></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -317,21 +372,23 @@
       <span class="bs">UX/UI</span>
     </a>
     <nav class="nav-links">
-      <a href="#work">01 Work</a>
-      <a href="#profile">02 Profile</a>
-      <a href="#experience">03 Cv</a>
-      <a href="#skills">04 Skills</a>
-      <a href="#beyond">05 Beyond</a>
-      <a href="#contact">06 Contact</a>
+      <a href="#profile">01 Profile</a>
+      <a href="#experience">02 Work history</a>
+      <a href="#work">03 Projects</a>
+      <a href="#education">04 Education</a>
+      <a href="#skills">05 Skills</a>
+      <a href="#beyond">06 Beyond</a>
+      <a href="#contact">07 Contact</a>
     </nav>
     <div class="nav-open"><i></i><span>Open to work</span></div>
   </div>
 </header>
 
 <aside class="rail" aria-hidden="true">
-  <a href="#work" data-rail="work"><i></i><span>Work</span></a>
   <a href="#profile" data-rail="profile"><i></i><span>Profile</span></a>
-  <a href="#experience" data-rail="experience"><i></i><span>Experience</span></a>
+  <a href="#experience" data-rail="experience"><i></i><span>Work history</span></a>
+  <a href="#work" data-rail="work"><i></i><span>Projects</span></a>
+  <a href="#education" data-rail="education"><i></i><span>Education</span></a>
   <a href="#skills" data-rail="skills"><i></i><span>Skills</span></a>
   <a href="#beyond" data-rail="beyond"><i></i><span>Beyond</span></a>
   <a href="#contact" data-rail="contact"><i></i><span>Contact</span></a>
@@ -383,6 +440,7 @@
 
         <div class="disc">
           <div class="photos" id="photoFrame">
+            <span class="ph-color" style="background-image:url('portrait-color.png')" aria-hidden="true"></span>
             <img class="on" src="portrait.png" alt="Portrait of Vongsathorn Borrisuttikul" />
           </div>
         </div>
@@ -426,163 +484,11 @@
   </div>
 </div>
 
-<!-- WORK -->
-<section class="block" id="work">
-  <div class="wrap">
-    <div class="sec-head reveal rv-clip">
-      <span class="n">01</span>
-      <h2>Selected work</h2>
-      <span class="aside">Slide the track · 08 projects</span>
-    </div>
-
-    <div class="slider-bar">
-      <div class="slider-meta"><b id="slideNow">01</b> / 08 — Selected work</div>
-      <div class="slider-ctrl">
-        <button id="prevSlide" type="button" aria-label="Previous project">←</button>
-        <button id="nextSlide" type="button" aria-label="Next project">→</button>
-      </div>
-    </div>
-
-    <div class="slider-track" id="slider" tabindex="0" role="region" aria-label="Selected projects, use the arrow keys to move">
-
-      <a class="slide lead reveal" href="work/webx.html">
-        <div class="top"><span class="num">01 / Featured</span><span class="go">→</span></div>
-        <div class="shot">
-          <img src="webx.png" alt="WebRx 2.0 backoffice: login, home dashboard with chat and order queue, customer list and order detail with the prescription card" loading="lazy" />
-        </div>
-        <h3>WebRx 2.0 — CMS backoffice</h3>
-        <div class="role">Information architecture · 2025</div>
-        <p class="desc">
-          Reworked the backoffice structure and built a permission matrix for three roles:
-          admin, pharmacist and staff — so each person sees only the work that belongs to them.
-          Home brings chat and the order queue together, and the order detail holds the
-          prescription card, customer record and call status on one screen.
-        </p>
-        <div class="tags"><span>Web</span><span>CMS</span><span>IA</span></div>
-        <span class="open">View project <span class="arw">→</span></span>
-      </a>
-
-      <article class="slide soon reveal">
-        <div class="top"><span class="num">02</span><span class="go">In progress</span></div>
-        <div class="shot">
-          <div class="art-phone">
-            <div class="h"></div>
-            <div class="l"></div><div class="l s"></div>
-            <div class="win"><i></i></div>
-            <div class="p"></div>
-          </div>
-        </div>
-        <h3>Scan &amp; Consult — mobile app</h3>
-        <div class="role">Product design · 2024</div>
-        <p class="desc">
-          One flow for prescription scanning, price comparison and talking to a pharmacist —
-          through chat, voice call or video.
-        </p>
-        <div class="tags"><span>Mobile</span><span>OCR</span><span>Flow</span></div>
-      </article>
-
-      <article class="slide soon reveal">
-        <div class="top"><span class="num">03</span><span class="go">In progress</span></div>
-        <div class="shot">
-          <div class="art-sys"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <h3>Design system</h3>
-        <div class="role">Library · 2024</div>
-        <p class="desc">
-          A single shared UI library for the app, website and CMS: tokens, components, iconography
-          and the micro-motion rules that hold them together.
-        </p>
-        <div class="tags"><span>System</span><span>Components</span><span>Motion</span></div>
-      </article>
-
-      <a class="slide reveal" href="work/reminder.html">
-        <div class="top"><span class="num">04</span><span class="go">→</span></div>
-        <div class="shot">
-          <img src="medical-reminder.png" alt="Medical reminder flow: skipping a dose leaves the 08:30 time marked as skipped, a delete confirmation for the medication, and the schedule that follows" loading="lazy" />
-        </div>
-        <h3>Medical Reminder — mobile app</h3>
-        <div class="role">Interaction design</div>
-        <p class="desc">
-          A reminder flow inside the pharmacy app: the day’s medication card, add a past prescription
-          from ORD history, edit a dose time, skip one dose, or delete a medication — each action
-          confirmed before it happens.
-        </p>
-        <div class="tags"><span>Mobile</span><span>Flow</span><span>Notifications</span></div>
-        <span class="open">View project <span class="arw">→</span></span>
-      </a>
-
-      <a class="slide reveal" href="work/search.html">
-        <div class="top"><span class="num">05</span><span class="go">→</span></div>
-        <div class="shot">
-          <img src="search.png" alt="Product search: results grid with recent searches, advanced search by indication, the filter drawer and a suggestion list with the matched keyword highlighted" loading="lazy" />
-        </div>
-        <h3>One search — product search</h3>
-        <div class="role">UX research · usability testing</div>
-        <p class="desc">
-          Research pointed to a single search box. The database and years of search habits made a
-          full merge impossible in two weeks, so the design keeps one entry point and carries the
-          rest in panels: recent searches, suggestions, advanced search and a filter drawer.
-        </p>
-        <div class="tags"><span>Search</span><span>Filters</span><span>Research</span></div>
-        <span class="open">View project <span class="arw">→</span></span>
-      </a>
-
-      <a class="slide reveal" href="work/health.html">
-        <div class="top"><span class="num">06</span><span class="go">→</span></div>
-        <div class="shot">
-          <img src="health-calendar.png" alt="Health Calendar UI: profile with health information, month calendar of measurements and events, day view with blood pressure and weight, and record forms" loading="lazy" />
-        </div>
-        <h3>Health Calendar — mobile app</h3>
-        <div class="role">Product design</div>
-        <p class="desc">
-          A health calendar built from lo-fi wireframes up. A profile holds height, weight, blood
-          type and allergies; readings are recorded against a date, and the month shows measurements,
-          events and medication appointments as separate marks.
-        </p>
-        <div class="tags"><span>Mobile</span><span>Health records</span><span>Data viz</span></div>
-        <span class="open">View project <span class="arw">→</span></span>
-      </a>
-
-      <a class="slide reveal" href="work/coupon.html">
-        <div class="top"><span class="num">07</span><span class="go">→</span></div>
-        <div class="shot">
-          <img src="mascot-coupon.png" alt="Mega Sale coupon art: the mascot's face cropped at the left edge, MEGA SALE / MEGA HEALTH in bouncy letters, a large 50% and the line ส่วนลดเมื่อซื้อสินค้าครบ 500.-" loading="lazy" />
-        </div>
-        <h3>Mascot &amp; coupon art — campaign</h3>
-        <div class="role">Art direction</div>
-        <p class="desc">
-          A first campaign for a new mascot, drawn as a coupon piece. The composition borrows the
-          manga-cover move of showing only half the face, so the character reads as looking at a
-          world wider than the frame.
-        </p>
-        <div class="tags"><span>Art direction</span><span>Campaign</span><span>Mascot</span></div>
-        <span class="open">View project <span class="arw">→</span></span>
-      </a>
-
-      <a class="slide reveal" href="work/process.html">
-        <div class="top"><span class="num">08</span><span class="go">→</span></div>
-        <div class="shot">
-          <img src="work/img/process-board-1.jpg" alt="FigJam process board: define the objective, then research and analyse" loading="lazy" />
-        </div>
-        <h3>Design process — app board</h3>
-        <div class="role">Research · FigJam</div>
-        <p class="desc">
-          The working board behind the pharmacy app: the objective written down first, research and
-          analysis next, the opportunity the team chose to chase, and the campaign plan that followed.
-        </p>
-        <div class="tags"><span>Process</span><span>Research</span><span>FigJam</span></div>
-        <span class="open">View project <span class="arw">→</span></span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
 <!-- PROFILE -->
 <section class="block" id="profile">
   <div class="wrap">
     <div class="sec-head reveal rv-clip">
-      <span class="n">02</span>
+      <span class="n">01</span>
       <h2>Profile</h2>
       <span class="aside">A short introduction</span>
     </div>
@@ -623,9 +529,9 @@
 <section class="block" id="experience">
   <div class="wrap">
     <div class="sec-head reveal rv-clip">
-      <span class="n">03</span>
-      <h2>Experience</h2>
-      <span class="aside">2022 — 2026</span>
+      <span class="n">02</span>
+      <h2>Work history</h2>
+      <span class="aside">2022 — 2026 · 2 roles</span>
     </div>
 
     <div class="timeline">
@@ -659,12 +565,192 @@
         </div>
       </div>
 
-      <div class="tl reveal rv-left">
-        <div class="when">2019 — 2023</div>
-        <div>
-          <h3>B.Sc. Computer Science &amp; Technology</h3>
-          <div class="org">King Mongkut’s University of Technology North Bangkok (KMUTNB)</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal rv-clip">
+      <span class="n">03</span>
+      <h2>Projects</h2>
+      <span class="aside">Made &amp; liked · 08 boards</span>
+    </div>
+
+    <div class="slider-bar">
+      <div class="slider-meta"><b id="slideNow">01</b> / 08 — Selected work</div>
+      <div class="slider-ctrl">
+        <button id="prevSlide" type="button" aria-label="Previous project">←</button>
+        <button id="nextSlide" type="button" aria-label="Next project">→</button>
+      </div>
+    </div>
+
+    <div class="slider-track" id="slider" tabindex="0" role="region" aria-label="Selected projects, use the arrow keys to move">
+
+      <a class="slide lead reveal rv-flip" href="work/webx.html">
+        <div class="top"><span class="num">01 / Featured</span><span class="go">→</span></div>
+        <div class="shot">
+          <img src="webx.png" alt="WebRx 2.0 backoffice: login, home dashboard with chat and order queue, customer list and order detail with the prescription card" loading="lazy" />
         </div>
+        <h3>WebRx 2.0 — CMS backoffice</h3>
+        <div class="role">Information architecture · 2025</div>
+        <p class="desc">
+          Reworked the backoffice structure and built a permission matrix for three roles:
+          admin, pharmacist and staff — so each person sees only the work that belongs to them.
+          Home brings chat and the order queue together, and the order detail holds the
+          prescription card, customer record and call status on one screen.
+        </p>
+        <div class="tags"><span>Web</span><span>CMS</span><span>IA</span></div>
+        <span class="open">View project <span class="arw">→</span></span>
+      </a>
+
+      <article class="slide soon reveal rv-flip">
+        <div class="top"><span class="num">02</span><span class="go">In progress</span></div>
+        <div class="shot">
+          <div class="art-phone">
+            <div class="h"></div>
+            <div class="l"></div><div class="l s"></div>
+            <div class="win"><i></i></div>
+            <div class="p"></div>
+          </div>
+        </div>
+        <h3>Scan &amp; Consult — mobile app</h3>
+        <div class="role">Product design · 2024</div>
+        <p class="desc">
+          One flow for prescription scanning, price comparison and talking to a pharmacist —
+          through chat, voice call or video.
+        </p>
+        <div class="tags"><span>Mobile</span><span>OCR</span><span>Flow</span></div>
+      </article>
+
+      <article class="slide soon reveal rv-flip">
+        <div class="top"><span class="num">03</span><span class="go">In progress</span></div>
+        <div class="shot">
+          <div class="art-sys"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h3>Design system</h3>
+        <div class="role">Library · 2024</div>
+        <p class="desc">
+          A single shared UI library for the app, website and CMS: tokens, components, iconography
+          and the micro-motion rules that hold them together.
+        </p>
+        <div class="tags"><span>System</span><span>Components</span><span>Motion</span></div>
+      </article>
+
+      <a class="slide reveal rv-flip" href="work/reminder.html">
+        <div class="top"><span class="num">04</span><span class="go">→</span></div>
+        <div class="shot">
+          <img src="medical-reminder.png" alt="Medical reminder flow: skipping a dose leaves the 08:30 time marked as skipped, a delete confirmation for the medication, and the schedule that follows" loading="lazy" />
+        </div>
+        <h3>Medical Reminder — mobile app</h3>
+        <div class="role">Interaction design</div>
+        <p class="desc">
+          A reminder flow inside the pharmacy app: the day’s medication card, add a past prescription
+          from ORD history, edit a dose time, skip one dose, or delete a medication — each action
+          confirmed before it happens.
+        </p>
+        <div class="tags"><span>Mobile</span><span>Flow</span><span>Notifications</span></div>
+        <span class="open">View project <span class="arw">→</span></span>
+      </a>
+
+      <a class="slide reveal rv-flip" href="work/search.html">
+        <div class="top"><span class="num">05</span><span class="go">→</span></div>
+        <div class="shot">
+          <img src="search.png" alt="Product search: results grid with recent searches, advanced search by indication, the filter drawer and a suggestion list with the matched keyword highlighted" loading="lazy" />
+        </div>
+        <h3>One search — product search</h3>
+        <div class="role">UX research · usability testing</div>
+        <p class="desc">
+          Research pointed to a single search box. The database and years of search habits made a
+          full merge impossible in two weeks, so the design keeps one entry point and carries the
+          rest in panels: recent searches, suggestions, advanced search and a filter drawer.
+        </p>
+        <div class="tags"><span>Search</span><span>Filters</span><span>Research</span></div>
+        <span class="open">View project <span class="arw">→</span></span>
+      </a>
+
+      <a class="slide reveal rv-flip" href="work/health.html">
+        <div class="top"><span class="num">06</span><span class="go">→</span></div>
+        <div class="shot">
+          <img src="health-calendar.png" alt="Health Calendar UI: profile with health information, month calendar of measurements and events, day view with blood pressure and weight, and record forms" loading="lazy" />
+        </div>
+        <h3>Health Calendar — mobile app</h3>
+        <div class="role">Product design</div>
+        <p class="desc">
+          A health calendar built from lo-fi wireframes up. A profile holds height, weight, blood
+          type and allergies; readings are recorded against a date, and the month shows measurements,
+          events and medication appointments as separate marks.
+        </p>
+        <div class="tags"><span>Mobile</span><span>Health records</span><span>Data viz</span></div>
+        <span class="open">View project <span class="arw">→</span></span>
+      </a>
+
+      <a class="slide reveal rv-flip" href="work/coupon.html">
+        <div class="top"><span class="num">07</span><span class="go">→</span></div>
+        <div class="shot">
+          <img src="mascot-coupon.png" alt="Mega Sale coupon art: the mascot's face cropped at the left edge, MEGA SALE / MEGA HEALTH in bouncy letters, a large 50% and the line ส่วนลดเมื่อซื้อสินค้าครบ 500.-" loading="lazy" />
+        </div>
+        <h3>Mascot &amp; coupon art — campaign</h3>
+        <div class="role">Art direction</div>
+        <p class="desc">
+          A first campaign for a new mascot, drawn as a coupon piece. The composition borrows the
+          manga-cover move of showing only half the face, so the character reads as looking at a
+          world wider than the frame.
+        </p>
+        <div class="tags"><span>Art direction</span><span>Campaign</span><span>Mascot</span></div>
+        <span class="open">View project <span class="arw">→</span></span>
+      </a>
+
+      <a class="slide reveal rv-flip" href="work/process.html">
+        <div class="top"><span class="num">08</span><span class="go">→</span></div>
+        <div class="shot">
+          <img src="work/img/process-board-1.jpg" alt="FigJam process board: define the objective, then research and analyse" loading="lazy" />
+        </div>
+        <h3>Design process — app board</h3>
+        <div class="role">Research · FigJam</div>
+        <p class="desc">
+          The working board behind the pharmacy app: the objective written down first, research and
+          analysis next, the opportunity the team chose to chase, and the campaign plan that followed.
+        </p>
+        <div class="tags"><span>Process</span><span>Research</span><span>FigJam</span></div>
+        <span class="open">View project <span class="arw">→</span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal rv-clip">
+      <span class="n">04</span>
+      <h2>Education</h2>
+      <span class="aside">Where the developer came from</span>
+    </div>
+
+    <div class="edugrid">
+      <div class="edcard reveal rv-flip">
+        <div class="ed-top"><span class="mono">2019 — 2023</span><span class="ed-yr">B.Sc.</span></div>
+        <h3>Computer Science &amp; Technology</h3>
+        <div class="ed-org">King Mongkut’s University of Technology North Bangkok — KMUTNB</div>
+        <p>
+          Four years of code before design. That background still shapes how I work: I design in
+          systems, think about states and edge cases, and can read the code my designs land in.
+        </p>
+        <div class="tags"><span>Computer science</span><span>Algorithms</span><span>Front-end</span></div>
+      </div>
+
+      <div class="edcard reveal rv-flip">
+        <div class="ed-top"><span class="mono">2022 — 2023</span><span class="ed-yr">While studying</span></div>
+        <h3>Labs Test App</h3>
+        <div class="ed-org">Dept. of Chemical Technology, Chulalongkorn University</div>
+        <p>
+          Built the front-end and back-end of a water impurity measurement tool used by students and
+          lecturers — my first product, made while the degree was still running.
+        </p>
+        <div class="tags"><span>Front-end</span><span>Back-end</span><span>Research tool</span></div>
       </div>
     </div>
   </div>
@@ -674,7 +760,7 @@
 <section class="block" id="skills">
   <div class="wrap">
     <div class="sec-head reveal rv-clip">
-      <span class="n">04</span>
+      <span class="n">05</span>
       <h2>Skills &amp; toolkit</h2>
       <span class="aside">Where I’m strongest</span>
     </div>
@@ -709,23 +795,23 @@
 <section class="block" id="beyond">
   <div class="wrap">
     <div class="sec-head reveal rv-clip">
-      <span class="n">05</span>
+      <span class="n">06</span>
       <h2>Beyond the screen</h2>
       <span class="aside">Esports &amp; other habits</span>
     </div>
 
     <div class="beyond">
-      <div class="bcard reveal rv-zoom">
+      <div class="bcard reveal rv-flip">
         <div class="rk">#4 / 128</div>
         <h4>League of Legends — University</h4>
         <p>4th place of 128 teams · jungle role · 2nd year</p>
       </div>
-      <div class="bcard reveal rv-zoom">
+      <div class="bcard reveal rv-flip">
         <div class="rk">2nd / 34</div>
         <h4>ARAM Tournament</h4>
         <p>Runner-up of 34 teams · support role · grade 10</p>
       </div>
-      <div class="bcard reveal rv-zoom">
+      <div class="bcard reveal rv-flip">
         <div class="rk">Top 8 / 16</div>
         <h4>AIS eSports (Bo3)</h4>
         <p>Quarter-finalist of 16 teams · jungle role · 1st year</p>
@@ -742,7 +828,7 @@
 <div class="contact" id="contact">
   <div class="wrap contact-grid">
     <div>
-      <div class="mono">06 — Contact</div>
+      <div class="mono">07 — Contact</div>
       <h2>Let’s make<br />something<br />clear.</h2>
       <p class="lead">
         Open for freelance and full-time product design work. Send a short brief and
@@ -826,17 +912,32 @@
     drift();
   }
 
+  /* ---- nav + side rail follow the section in view ---- */
   const railLinks = [...document.querySelectorAll('.rail a')];
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      railLinks.forEach((a) => a.classList.toggle('on', a.dataset.rail === e.target.id));
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const sections = navLinks
+    .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+  const navBar = document.querySelector('.nav');
+  const syncNav = () => {
+    const y = window.scrollY + (navBar ? navBar.offsetHeight : 0) + 8;
+    let cur = null;
+    sections.forEach((s) => { if (s.offsetTop <= y) cur = s.id; });
+    navLinks.forEach((a) => {
+      const on = cur !== null && a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('on', on);
+      if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
     });
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  ['work','profile','experience','skills','beyond','contact'].forEach((id) => {
-    const s = document.getElementById(id);
-    if (s) spy.observe(s);
-  });
+    railLinks.forEach((a) => a.classList.toggle('on', a.dataset.rail === cur));
+  };
+  let navRaf = null;
+  window.addEventListener('scroll', () => {
+    if (navRaf) return;
+    navRaf = requestAnimationFrame(() => { navRaf = null; syncNav(); });
+  }, { passive: true });
+  window.addEventListener('resize', syncNav);
+  window.addEventListener('load', syncNav);
+  syncNav();
 
   /* ---- portrait photos ---- */
   const frame = document.getElementById('photoFrame');
@@ -856,6 +957,16 @@
     };
     frame.addEventListener('mouseenter', () => clearInterval(timer));
     frame.addEventListener('mouseleave', start);
+
+    /* click or tap keeps the portrait in colour */
+    frame.setAttribute('tabindex', '0');
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('aria-label', 'Portrait — click to turn the colour on or off');
+    const flip = () => frame.classList.toggle('colored');
+    frame.addEventListener('click', flip);
+    frame.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
     pics.forEach((im, i) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -866,6 +977,25 @@
     });
     if (pics.length < 2) dotBox.style.display = 'none';
     start();
+  }
+
+  /* ---- a colour photo waits behind the page, shown around the cursor ---- */
+  const bgArt = document.getElementById('bgArt');
+  if (bgArt && !reduce && window.matchMedia('(hover: hover)').matches) {
+    const art = bgArt.querySelector('img');
+    let artRaf = null, last = null;
+    window.addEventListener('pointermove', (e) => {
+      last = e;
+      if (artRaf) return;
+      artRaf = requestAnimationFrame(() => {
+        artRaf = null;
+        if (!last) return;
+        art.style.setProperty('--mx', last.clientX + 'px');
+        art.style.setProperty('--my', last.clientY + 'px');
+        bgArt.classList.add('show');
+      });
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => bgArt.classList.remove('show'));
   }
 
   /* ---- project slide track ---- */
